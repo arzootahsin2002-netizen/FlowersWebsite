@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-ivory: #faf7f2;
+    --bg-cream: #f3ede4;
+    --bg-card: #ffffff;
+    --accent-blush: #e8c5c0;
+    --accent-blush-dark: #c98f88;
+    --accent-sage: #7d937c;
+    --accent-sage-dark: #5c715b;
+    --text-brown: #2d221d;
+    --text-brown-soft: #5c4b43;
+    --text-muted: #8a7970;
+    --border-warm: #e4dbd0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-ivory);
+    color: var(--text-brown);
+  }
+
+  body {
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-ivory);
+    color: var(--text-brown);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+}
+
+@layer utilities {
+  .luxury-shadow {
+    box-shadow: 0 10px 35px -10px rgba(45, 34, 29, 0.08);
+  }
+
+  .luxury-shadow-hover {
+    box-shadow: 0 18px 45px -12px rgba(45, 34, 29, 0.14);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.55s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-slide-up-delay-1 {
+    opacity: 0;
+    animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+  }
+
+  .animate-slide-up-delay-2 {
+    opacity: 0;
+    animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
+  }
+
+  .animate-slide-up-delay-3 {
+    opacity: 0;
+    animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.34s forwards;
+  }
+
+  .animate-float-slow {
+    animation: floatSlow 6s ease-in-out infinite;
+  }
+
+  .animate-float-slow-delayed {
+    animation: floatSlow 7s ease-in-out 1.8s infinite;
+  }
+
+  .animate-ken-burns {
+    animation: kenBurns 18s ease-in-out infinite alternate;
+  }
+
+  .animate-banner-reveal {
+    animation: bannerReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-pulse-soft {
+    animation: pulseSoft 3.5s ease-in-out infinite;
+  }
+
+  .luxury-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .luxury-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-120%) skewX(-18deg);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.28),
+      transparent
+    );
+    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .luxury-shine:hover::after {
+    transform: translateX(120%) skewX(-18deg);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes bannerReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
